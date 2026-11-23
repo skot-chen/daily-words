@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-23",
+  "title": "补充 Extra · 常错词",
+  "words": [
+    {
+      "en": "illegal",
+      "phonetic": "/ɪˈliːɡl/",
+      "pos": "adj.",
+      "zh": "违法的；不合法的",
+      "sentence": "It is illegal to park your car in front of the hospital.",
+      "sentence_zh": "把车停在医院门口是违法的。",
+      "roots": "il-（= in-，不；在 l 前面变成 il-）+ legal（合法的）→ 不合法的。注意：不是 un-，所以没有 unlegal 这个词",
+      "hook": "legal 合法的：前面加 il- 就是反义词，和 illogical（不合逻辑的）、illiterate（不识字的）一样都用 il-",
+      "family": ["legal 合法的", "legislation 立法", "legitimate 合法的；正当的"]
+    }
+  ]
+}
