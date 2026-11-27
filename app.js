@@ -794,7 +794,11 @@
   function pickScope(v) { selected = v; store.set("selected", v); quiz = null; render(); }
   function renderSetup() {
     var total = wordsOf(selected).length;
-    var n = mode === "print" || !opts.limit ? total : Math.min(total, opts.limit);
+    // ③ only offers counts smaller than the range: a 1-word set shows no 10/20/30 buttons.
+    // The saved choice (opts.limit) is kept for bigger ranges; here it just counts as "all" when it is too big.
+    var counts = [10, 20, 30].filter(function (k) { return k < total; });
+    var lim = opts.limit && opts.limit < total ? opts.limit : 0;
+    var n = mode === "print" || !lim ? total : lim;
     add(app, el("section", { class: "card setup noprint" },
       el("h3", { class: "setup-h" }, "② 选单词范围 Which words"),
       el("div", { class: "scopes" }, scopeList().map(function (s) {
@@ -806,12 +810,14 @@
     if (mode === "print") return;
     add(app, el("section", { class: "card setup noprint" },
       el("h3", { class: "setup-h" }, "③ 这次练几个 How many"),
-      el("div", { class: "tools seg4" }, [0, 10, 20, 30].map(function (k) {
-        return el("button", { class: "btn", type: "button", "aria-pressed": String((opts.limit || 0) === k),
-          onclick: function () { opts.limit = k; store.set("limit", k); render(); } }, k ? k + " 个" : "全部 All");
-      })),
-      el("label", { class: "check" }, el("input", { type: "checkbox", checked: opts.shuffle, onchange: function (e) {
-        opts.shuffle = e.target.checked; store.set("shuffle", opts.shuffle); } }), "打乱顺序 Shuffle"),
+      !total ? null : counts.length ? el("div", { class: "tools seg4", style: "grid-template-columns: repeat(" + (counts.length + 1) + ", 1fr)" },
+        [0].concat(counts).map(function (k) {
+          return el("button", { class: "btn", type: "button", "aria-pressed": String(lim === k),
+            onclick: function () { opts.limit = k; store.set("limit", k); render(); } }, k ? k + " 个" : "全部 " + total + " 个");
+        }))
+        : el("p", { class: "muted" }, "这个范围一共 " + total + " 个词，全部练习。All " + total + " word" + (total > 1 ? "s" : "") + "."),
+      total > 1 ? el("label", { class: "check" }, el("input", { type: "checkbox", checked: opts.shuffle, onchange: function (e) {
+        opts.shuffle = e.target.checked; store.set("shuffle", opts.shuffle); } }), "打乱顺序 Shuffle") : null,
       total ? el("button", { class: "btn primary big start", type: "button", id: "start", onclick: function () { startQuiz(); } },
           "▶ 开始" + (MODE_VERB[mode] || "") + " Start（" + n + " 个词）")
         : el("p", { class: "muted" }, selected === "review" ? "🎉 今天没有要复习的词，选别的范围吧。Nothing due today."
