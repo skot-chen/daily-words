@@ -244,3 +244,10 @@ html, body, button, a, input, select, textarea, label { touch-action: manipulati
 .ai-ans { background: var(--accent-soft); border-radius: 8px; padding: 6px 10px; margin: 6px 0; }
 .ai-ans .k { font-size: 13px; }
 .questions h4 { margin: 16px 0 6px; }
+
+/* ---------- 📥 word inbox ---------- */
+.inbox-form { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 8px; margin: 8px 0; }
+.inbox-form input { min-width: 0; font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; }
+.inbox .list li { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.inbox .list li .btn.icon { margin-left: auto; padding: 2px 8px; }
+@media (max-width: 520px) { .inbox-form { grid-template-columns: 1fr 1fr; } .inbox-form .btn { grid-column: 1 / -1; } }
