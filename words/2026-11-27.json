@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-27",
+  "title": "补充 Extra · 随手记",
+  "words": [
+    {
+      "en": "acquaint",
+      "phonetic": "/əˈkweɪnt/",
+      "pos": "v.",
+      "zh": "使认识；使熟悉；（get acquainted with）认识，熟悉",
+      "sentence": "We got acquainted with our new neighbours at the summer party.",
+      "sentence_zh": "我们在夏天的聚会上认识了新邻居。",
+      "roots": "ac-（= ad-，去、向）+ quaint（← 拉丁 cognitus「知道的」）→ 让人去知道 → 使认识；使熟悉",
+      "hook": "know 知道：和 quaint 里的「知道」是同一个老词根（哥科呵：g ↔ k，gn- ↔ kn-）。常用搭配 get acquainted with sb/sth = 认识某人 / 熟悉某事",
+      "family": ["acquaintance 熟人；了解", "recognize 认出", "cognitive 认知的"]
+    }
+  ]
+}
