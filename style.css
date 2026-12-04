@@ -251,3 +251,20 @@ html, body, button, a, input, select, textarea, label { touch-action: manipulati
 .inbox .list li { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .inbox .list li .btn.icon { margin-left: auto; padding: 2px 8px; }
 @media (max-width: 520px) { .inbox-form { grid-template-columns: 1fr 1fr; } .inbox-form .btn { grid-column: 1 / -1; } }
+
+/* ---------- 📥 inbox, clearer ---------- */
+.inbox-form { grid-template-columns: 1fr; }
+.inbox-form textarea { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: inherit; resize: vertical; min-height: 42px; }
+.inbox-count { font-weight: 600; margin: 10px 0 4px; }
+.inbox-list { padding: 0; list-style: none; }
+.inbox .list li.inbox-item { display: flex; align-items: flex-start; gap: 8px; flex-wrap: nowrap; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.inbox-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.inbox-word { font-size: 18px; }
+.inbox-long { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+.md-table { overflow-x: auto; }
+.md-table table { border-collapse: collapse; font-size: 13px; min-width: 100%; }
+.md-table th, .md-table td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; white-space: nowrap; }
+.md-table th { background: var(--accent-soft); }
+.inbox-unlock { align-items: center; margin-top: 10px; }
+.inbox-unlock .token { max-width: 160px; }

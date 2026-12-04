@@ -77,18 +77,6 @@ if (fs.existsSync(notesFile)) {
   } catch (e) { warnings.push(`notes/notes.json: invalid JSON, notes skipped – ${e.message}`); }
 }
 
-// inbox/inbox.json = words the learner jotted on the site (📥 随手记), waiting for the next AI word update.
-let inbox = [];
-const inboxFile = path.join(root, "inbox", "inbox.json");
-if (fs.existsSync(inboxFile)) {
-  try {
-    const items = JSON.parse(fs.readFileSync(inboxFile, "utf8").replace(/^\uFEFF/, "")).items || [];
-    inbox = items.filter((x) => x && typeof x.en === "string" && x.en.trim() && typeof x.id === "string")
-      .filter((x) => !seen.has(x.en.trim().toLowerCase()))
-      .map((x) => ({ id: x.id, en: x.en.trim(), note: typeof x.note === "string" ? x.note.trim() : "", t: typeof x.t === "string" ? x.t : "" }));
-  } catch (e) { warnings.push(`inbox/inbox.json: invalid JSON, inbox skipped – ${e.message}`); }
-}
-
 // answers/answers.json = AI answers to the learner's ❓ questions: { version: 1, answers: { word: [ { q, a, date } ] } }.
 let answers = {};
 const answersFile = path.join(root, "answers", "answers.json");
@@ -129,7 +117,7 @@ for (const f of ["style.css", "app.js"]) {
   html = html.replace(new RegExp('(href|src)="' + f.replace(".", "\.") + '"'), '$1="' + f + "?v=" + v + '"');
 }
 fs.writeFileSync(path.join(outDir, "index.html"), html);
-fs.writeFileSync(path.join(outDir, "data.json"), JSON.stringify({ built: new Date().toISOString(), days, notes, answers, inbox }));
+fs.writeFileSync(path.join(outDir, "data.json"), JSON.stringify({ built: new Date().toISOString(), days, notes, answers }));
 fs.writeFileSync(path.join(outDir, ".nojekyll"), "");
 const total = days.reduce((n, d) => n + d.words.length, 0);
-console.log(`OK: ${days.length} set(s), ${total} words, ${Object.keys(notes).length} note(s), ${Object.keys(answers).length} answered word(s), ${inbox.length} inbox word(s) waiting, ${warnings.length} warning(s) -> _site/`);
+console.log(`OK: ${days.length} set(s), ${total} words, ${Object.keys(notes).length} note(s), ${Object.keys(answers).length} answered word(s), ${warnings.length} warning(s) -> _site/`);

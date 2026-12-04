@@ -596,11 +596,12 @@
 
 
   // ---------- 📥 word inbox (随手记): jot a word now, the next AI word update adds it properly ----------
-  // Repo file inbox/inbox.json = { version: 1, items: [ { id, en, note, t } ] } (public repo, built into data.json as "inbox").
+  // Private repo <REPO>-data, file inbox/inbox.json = { version: 1, items: [ { id, en, note, t } ] } (never in the public site).
   // Local dw.inbox = { id: { id, en, note, t, del } }: items not uploaded yet, and deletions not uploaded yet.
+  // dw.inboxSeen = last copy read from the private repo. Anyone can ADD; only after the password can you SEE the list.
   var INBOX_PATH = "inbox/inbox.json";
   var inboxLocal = store.get("inbox", {});
-  var remoteInbox = [];
+  var remoteInbox = store.get("inboxSeen", []);
   var inboxBusy = false;
   function inWordList(en) { return !!byKeyAll[String(en).trim().toLowerCase()]; }
   function inboxItems() {
@@ -631,7 +632,7 @@
     if (!gh.token || inboxBusy) return Promise.resolve();
     inboxBusy = true;
     var sha = null, file = { version: 1, items: [] }, changed = 0, todo = Object.keys(inboxLocal);
-    return ghFetch("/contents/" + INBOX_PATH + "?ref=main").then(function (r) {
+    return ghApi(DATA_REPO, "/contents/" + INBOX_PATH + "?ref=main").then(function (r) {
       if (r.status === 404) return null;
       if (!r.ok) throw r;
       return r.json();
@@ -646,12 +647,13 @@
       file.items = file.items.filter(function (y) { return !inWordList(y.en); });
       changed += before - file.items.length;
       if (!changed) return null;
-      return ghFetch("/contents/" + INBOX_PATH, "PUT", { message: "Update word inbox (" + file.items.length + " waiting)", branch: "main",
+      return ghApi(DATA_REPO, "/contents/" + INBOX_PATH, "PUT", { message: "Update word inbox (" + file.items.length + " waiting)", branch: "main",
         content: b64e(JSON.stringify(file, null, 2) + "\n"), sha: sha || undefined }).then(function (r) { if (!r.ok) throw r; });
     }).then(function () {
       todo.forEach(function (id) { delete inboxLocal[id]; });
       store.set("inbox", inboxLocal);
       remoteInbox = file.items;
+      store.set("inboxSeen", remoteInbox);
       inboxBusy = false;
       var box = document.getElementById("inbox-st"); if (box) box.textContent = inboxStatus();
     }).catch(function (e) {
@@ -664,36 +666,83 @@
     return inboxPending() ? "⏳ 待同步 Not synced yet" : "☁ 已同步 Synced";
   }
   function inboxAiText(items) {
-    return ["请按这个仓库 AGENTS.md 的步骤，把我「随手记」里的单词整理成单词组加到网站：",
+    return ["请按这个仓库 AGENTS.md 的步骤，把下面「随手记」里的单词整理成单词组加到网站（如果你能读私有仓库 skot-chen/daily-words-data，整理后把它们从 inbox/inbox.json 删掉）：",
       "https://github.com/" + REPO, "", "随手记的单词："].concat(items.map(function (x) {
         return "- " + x.en + (x.note ? "（" + x.note + "）" : "");
       })).join("\n");
   }
-  function renderInbox(prefill) {
+  // A pasted Markdown table (even squashed into one line) is shown as a real table.
+  function mdTable(text) {
+    if (!/\|\s*:?-{3,}:?\s*\|/.test(text)) return null;
+    var rows = (/\n/.test(text) ? text.split(/\n+/) : text.split(/\|\s+\|/)).map(function (r) {
+      return r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); });
+    }).filter(function (cells) { return cells.some(function (c) { return c; }) && !cells.every(function (c) { return /^:?-{3,}:?$/.test(c); }); });
+    if (rows.length < 2) return null;
+    return el("div", { class: "md-table" }, el("table", null,
+      el("thead", null, el("tr", null, rows[0].map(function (c) { return el("th", null, c); }))),
+      el("tbody", null, rows.slice(1).map(function (r) { return el("tr", null, r.map(function (c) { return el("td", null, c); })); }))));
+  }
+  function inboxItemView(x) {
+    var long = x.en.length > 40 || /\n/.test(x.en);
+    var table = long ? mdTable(x.en) : null;
+    return el("li", { class: "inbox-item" },
+      el("div", { class: "inbox-main" },
+        table ? [el("div", { class: "muted" }, "📋 一段笔记 Note"), table]
+          : long ? el("div", { class: "inbox-long" }, x.en)
+          : el("b", { class: "inbox-word" }, x.en),
+        x.note ? el("div", { class: "muted" }, "💬 " + x.note) : null,
+        el("small", { class: "muted" }, "记于 " + String(x.t || "").slice(5, 10))),
+      el("button", { class: "btn icon", type: "button", title: "删除 Remove", "aria-label": "删除 Remove",
+        onclick: function () { if (confirm("从随手记删除这一条？ Remove it?")) { removeFromInbox(x.id); render(); } } }, "✕"));
+  }
+  function renderInbox() {
     var items = inboxItems();
-    var en = el("input", { type: "text", class: "inbox-en", placeholder: "单词 Word", autocomplete: "off",
-      autocapitalize: "off", spellcheck: "false", value: prefill || "" });
-    var note = el("input", { type: "text", class: "inbox-note", placeholder: "备注（可不写）Note", autocomplete: "off" });
-    var copy = el("button", { class: "btn", type: "button", onclick: function () {
-      var text = inboxAiText(items);
-      var done = function () { copy.textContent = "✓ 已复制 Copied"; setTimeout(function () { copy.textContent = "📋 现在就交给 AI Copy for AI"; }, 2000); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { prompt("Copy 复制:", text); });
-      else prompt("Copy 复制:", text);
-    } }, "📋 现在就交给 AI Copy for AI");
+    var en = el("textarea", { class: "inbox-en", rows: 1, placeholder: "想学的单词 Word（也可以粘贴一段笔记）",
+      autocapitalize: "off", spellcheck: "false" });
+    var note = el("input", { type: "text", class: "inbox-note", placeholder: "备注（可不写）Note，例如：老写成 unlegal", autocomplete: "off" });
+    var msg = el("p", { class: "muted inbox-msg" });
+    var form = el("form", { class: "inbox-form", onsubmit: function (e) {
+      e.preventDefault();
+      if (!addToInbox(en.value, note.value)) return;
+      if (syncUnlocked) return render();
+      en.value = ""; note.value = "";
+      msg.textContent = "✓ 已记下 Saved。下次 AI 更新单词时会一起加进去。";
+    } }, en, note, el("button", { class: "btn primary", type: "submit" }, "➕ 记下 Save"));
+
+    var body;
+    if (!syncUnlocked) {
+      // locked: anyone can add, nobody sees the list
+      var pw = el("input", { type: "password", class: "token", placeholder: "密码 Password", autocomplete: "off" });
+      var pwMsg = el("span", { class: "muted" });
+      body = el("form", { class: "tools inbox-unlock", onsubmit: function (e) {
+        e.preventDefault(); pwMsg.textContent = "⏳";
+        checkSyncPw(pw.value).then(function (ok) {
+          if (!ok) { pwMsg.textContent = "✗ 密码不对"; pw.value = ""; return; }
+          syncUnlocked = true; try { sessionStorage.setItem("dw.syncUnlocked", "1"); } catch (er) {}
+          renderFooter(); render();
+        });
+      } }, el("span", { class: "muted" }, "🔒 已记的词只有输入密码才能看"), pw,
+        el("button", { class: "btn", type: "submit" }, "🔓 查看 View"), pwMsg);
+    } else {
+      var copy = el("button", { class: "btn", type: "button", onclick: function () {
+        var text = inboxAiText(items);
+        var done = function () { copy.textContent = "✓ 已复制 Copied"; setTimeout(function () { copy.textContent = "📋 现在就交给 AI Copy for AI"; }, 2000); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { prompt("Copy 复制:", text); });
+        else prompt("Copy 复制:", text);
+      } }, "📋 现在就交给 AI Copy for AI");
+      body = [
+        el("div", { class: "inbox-count" }, items.length ? "等 AI 整理的词：" + items.length + " 个 Waiting: " + items.length : "现在没有等整理的词 Nothing waiting"),
+        items.length ? el("ul", { class: "list inbox-list" }, items.map(inboxItemView)) : null,
+        el("div", { class: "tools" }, items.length ? copy : null,
+          el("button", { class: "btn", type: "button", onclick: function () {
+            syncUnlocked = false; try { sessionStorage.removeItem("dw.syncUnlocked"); } catch (er) {} renderFooter(); render();
+          } }, "🔒 锁上 Lock")),
+        el("p", { class: "muted", id: "inbox-st" }, inboxStatus())];
+    }
     return el("section", { class: "card inbox noprint" },
-      el("h3", { class: "setup-h" }, "📥 随手记单词 Word inbox（" + items.length + "）"),
-      el("p", { class: "muted" }, "遇到不会的词随手记在这里。下次你截图让 AI 更新单词时，AI 会自动把这些词一起整理进去（音标、例句、词根），加好后会从这里消失。"),
-      el("form", { class: "inbox-form", onsubmit: function (e) {
-        e.preventDefault();
-        if (addToInbox(en.value, note.value)) render();
-      } }, en, note, el("button", { class: "btn primary", type: "submit" }, "➕ 记下 Add")),
-      items.length ? el("ul", { class: "list" }, items.map(function (x) {
-        return el("li", null, el("b", null, x.en), x.note ? el("span", { class: "muted" }, " — " + x.note) : null,
-          el("button", { class: "btn icon", type: "button", title: "删除 Remove", "aria-label": "删除 Remove " + x.en,
-            onclick: function () { if (confirm("从随手记删除「" + x.en + "」？")) { removeFromInbox(x.id); render(); } } }, "✕"));
-      })) : null,
-      items.length ? el("div", { class: "tools" }, copy) : null,
-      el("p", { class: "muted", id: "inbox-st" }, inboxStatus()));
+      el("h3", { class: "setup-h" }, "📥 随手记 · 想学的新词"),
+      el("p", { class: "muted" }, "看到不会的词就记在这里。下次让 AI 更新单词时，AI 会自动把它们整理进新的一组（音标、例句、词根），整理好就从这里消失。"),
+      form, msg, body);
   }
 
   // ---------- search ----------
@@ -1439,7 +1488,6 @@
     allWords.forEach(function (w) { byKeyAll[key(w)] = w; });
     remoteNotes = data.notes || {};
     answers = data.answers || {};
-    remoteInbox = Array.isArray(data.inbox) ? data.inbox : [];
     // Newest set if it has unlearned words, else today's review if anything is due, else newest set.
     var newest = days[0];
     var newestHasNew = newest && newest.words.some(function (w) { return !srs[key(w)]; });

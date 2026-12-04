@@ -4,19 +4,23 @@ You are an AI assistant. The user gives you **word material** (a screenshot, pho
 with meanings) and this repo's URL. Your job: **add one new JSON file to `words/`** and commit it to `main`.
 That is the whole job. GitHub Actions validates the file and publishes the website automatically.
 
-> **📥 Every time: also add the learner's word inbox.** Before writing the file, read `inbox/inbox.json`
-> (words the learner jotted on the site, "随手记"). Add **every inbox word that is not already in `words/`** to your
-> new file — after the words from the material, same rules (phonetic, sentence, roots…). An item's `note` is the
-> learner's hint (e.g. "我老写成 unlegal"): use it — explain that exact mistake in `roots`/`hook`.
-> Then **remove the added items from `inbox/inbox.json`** in the same commit. If the user only asks you to process
-> the inbox (no new material), make a file with title `补充 Extra · 随手记`.
+> **📥 Every time: also add the learner's word inbox ("随手记").** It is private: `inbox/inbox.json` in the
+> **private** repo `skot-chen/daily-words-data` (not in this repo). If you can read that repo, read it before writing
+> the file; if you cannot, use the inbox words the user pastes to you (the site's "📋 交给 AI" button) — never guess.
+> Add **every inbox word that is not already in `words/`** to your new file — after the words from the material,
+> same rules (phonetic, sentence, roots…). An item's `note` is the learner's hint (e.g. "我老写成 unlegal"):
+> explain that exact mistake in `roots`/`hook`. An item can also be a pasted note or table (e.g. affect / effect /
+> influence / impact): add each English word in it that is worth learning, and use the note for `hook`/`sentence`.
+> Then **remove the added items from the private `inbox/inbox.json`** (commit there, message "Inbox: added to words YYYY-MM-DD").
+> If the user only asks you to process the inbox (no new material), make a file with title `补充 Extra · 随手记`.
+> Never copy the inbox file or its items into this public repo other than as the finished word entries.
 
 - Repo: https://github.com/skot-chen/daily-words
 - Live site: https://skot-chen.github.io/daily-words/
 - Learner: Chinese native speaker, English level B1–B2.
 
 ## Rules (do not break)
-1. **Only add files in `words/`** (plus: remove the words you added from `inbox/inbox.json`; when asked to answer questions, edit `answers/answers.json`). Do not edit `index.html`, `app.js`, `style.css`, `scripts/`, `.github/` or old word files
+1. **Only add files in `words/`** (plus: remove the words you added from the private inbox; when asked to answer questions, edit `answers/answers.json`). Do not edit `index.html`, `app.js`, `style.css`, `scripts/`, `.github/` or old word files
    unless the user explicitly asks you to fix something in them.
 2. **One new file per batch**, named `words/YYYY-MM-DD.json` (the date the user gives the words, local time
    Asia/Shanghai unless the user says otherwise). If that file already exists, use `words/YYYY-MM-DD-2.json`, then `-3`, …
@@ -30,8 +34,8 @@ That is the whole job. GitHub Actions validates the file and publishes the websi
    (see "Word-root rules"). **Never invent etymology.** If a word truly has no usable real root (short Germanic words
    like seek, harm, crop), write `"no_roots": "reason in Chinese"` instead (optionally plus a `mnemonic`).
    The build **fails** if a word has none of `roots` / `hook` / `no_roots`.
-7. **`inbox/inbox.json`** format: `{ "version": 1, "items": [ { "id", "en", "note", "t" } ] }`. Only delete the items you added;
-   keep the others exactly as they are (the website writes this file too, commits "Update word inbox (N waiting)").
+7. **Private inbox** (`skot-chen/daily-words-data` → `inbox/inbox.json`) format: `{ "version": 1, "items": [ { "id", "en", "note", "t" } ] }`.
+   Only delete the items you added; keep the others exactly as they are (the website writes this file too, commits "Update word inbox (N waiting)").
 8. **Never edit `notes/`.** `notes/notes.json` holds the learner's own notes (my sentence / note / 一句话串记 / ❓ question),
    written by the website's "☁ Sync to GitHub" with commits named "Update my notes (N)". If a push is rejected
    because of such a commit, just `git pull --rebase` and push again — your word file and the notes never conflict.
