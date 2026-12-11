@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-11",
+  "title": "补充 Extra · 随手记",
+  "words": [
+    {
+      "en": "effect",
+      "phonetic": "/ɪˈfekt/",
+      "pos": "n.",
+      "zh": "结果；效果；影响",
+      "sentence": "The new policy had a positive effect on the local economy.",
+      "sentence_zh": "这项新政策对当地经济产生了积极效果。",
+      "roots": "ef-（= ex，出）+ fect（= fac，做）→ 做出来的结果 → 效果；结果",
+      "hook": "fact 事实：同一个 fac「做」。注意和 affect（动词，产生影响）区分：effect 是名词「结果」",
+      "family": ["affect 影响（动词）", "effective 有效的", "efficient 效率高的"]
+    },
+    {
+      "en": "embrace",
+      "phonetic": "/ɪmˈbreɪs/",
+      "pos": "v./n.",
+      "zh": "拥抱；欣然接受；包含",
+      "sentence": "She decided to embrace the challenge and try something new.",
+      "sentence_zh": "她决定欣然接受这个挑战，尝试新事物。",
+      "roots": "em-（= in，进入）+ brace（臂膀；从 brachium 手臂）→ 用手臂抱住 → 拥抱；接受",
+      "hook": "bracelet 手镯：同一个 brace「手臂」",
+      "family": ["bracelet 手镯", "embraceable 可拥抱的"]
+    },
+    {
+      "en": "future",
+      "phonetic": "/ˈfjuːtʃə/",
+      "pos": "n./adj.",
+      "zh": "未来；将来的",
+      "sentence": "We need to plan carefully for the future of our company.",
+      "sentence_zh": "我们需要为公司的未来仔细规划。",
+      "roots": "fut（= 将要）+ -ure → 将要到来的时间 → 未来",
+      "hook": "further 进一步：和 future 都有「向前」的感觉",
+      "family": ["further 进一步", "futuristic 未来主义的"]
+    },
+    {
+      "en": "further",
+      "phonetic": "/ˈfɜːðə/",
+      "pos": "adv./adj./v.",
+      "zh": "进一步；更远；促进",
+      "sentence": "We need to further discuss the details before making a decision.",
+      "sentence_zh": "我们需要进一步讨论细节，然后再做决定。",
+      "roots": "fur（= far，远）+ -ther → 更远 → 进一步",
+      "hook": "far 远：further 是比较级感觉「更远」",
+      "family": ["far 远的", "farthest 最远的"]
+    },
+    {
+      "en": "incentive",
+      "phonetic": "/ɪnˈsentɪv/",
+      "pos": "n.",
+      "zh": "激励；奖励；刺激",
+      "sentence": "The company offered a bonus as an incentive for hard work.",
+      "sentence_zh": "公司提供奖金作为努力工作的激励。",
+      "roots": "in-（进入）+ cent（= canere，唱）+ -ive → 设定调子 → 激励",
+      "hook": "accent 口音：同一个 can「唱、说」",
+      "family": ["accent 口音", "chant 吟唱", "incentive 激励"]
+    },
+    {
+      "en": "interpret",
+      "phonetic": "/ɪnˈtɜːprɪt/",
+      "pos": "v.",
+      "zh": "解释；口译；理解",
+      "sentence": "It is important to interpret the data correctly before sharing it.",
+      "sentence_zh": "在分享数据之前，正确解释它很重要。",
+      "roots": "inter-（在…之间）+ pret（= pretium，价值）→ 在中间判断价值 → 解释",
+      "hook": "price 价格：同一个 pret「价值」",
+      "family": ["interpreter 口译员", "interpretation 解释", "price 价格"]
+    },
+    {
+      "en": "consequently",
+      "phonetic": "/ˈkɒnsɪkwəntli/",
+      "pos": "adv.",
+      "zh": "因此；结果",
+      "sentence": "It rained heavily, and consequently the match was cancelled.",
+      "sentence_zh": "雨下得很大，因此比赛被取消了。",
+      "roots": "con-（一起）+ sequ（跟随）+ -ent + -ly → 跟着发生的 → 因此",
+      "hook": "sequence 顺序：同一个 sequ「跟随」",
+      "family": ["consequence 结果", "sequence 顺序", "subsequent 随后的"]
+    },
+    {
+      "en": "bar chart",
+      "phonetic": "/ˈbɑː tʃɑːt/",
+      "pos": "phr.",
+      "zh": "柱状图",
+      "sentence": "The bar chart clearly shows the sales increase last year.",
+      "sentence_zh": "柱状图清楚地显示了去年的销售增长。",
+      "no_roots": "日常图表术语，没有好用的词根",
+      "hook": "chart 图表：bar 是柱子"
+    },
+    {
+      "en": "line graph",
+      "phonetic": "/ˈlaɪn ɡrɑːf/",
+      "pos": "phr.",
+      "zh": "折线图",
+      "sentence": "The line graph shows how temperatures changed over the months.",
+      "sentence_zh": "折线图显示了几个月来温度的变化。",
+      "no_roots": "日常图表术语，没有好用的词根",
+      "hook": "graph 图表：line 是线"
+    },
+    {
+      "en": "pie chart",
+      "phonetic": "/ˈpaɪ tʃɑːt/",
+      "pos": "phr.",
+      "zh": "饼图",
+      "sentence": "The pie chart displays the percentage of each category.",
+      "sentence_zh": "饼图显示了每个类别的百分比。",
+      "no_roots": "日常图表术语，没有好用的词根",
+      "hook": "chart 图表：pie 是饼"
+    },
+    {
+      "en": "table",
+      "phonetic": "/ˈteɪbl/",
+      "pos": "n.",
+      "zh": "表格；桌子",
+      "sentence": "Please put the data into a clear table for the report.",
+      "sentence_zh": "请把数据放进清晰的表格，用于报告。",
+      "roots": "tab（平板）+ -le → 平板 → 桌子；表格",
+      "hook": "tablet 平板电脑：同一个 tab「平板」",
+      "family": ["tablet 平板", "tabular 表格的"]
+    },
+    {
+      "en": "flow chart",
+      "phonetic": "/ˈfləʊ tʃɑːt/",
+      "pos": "phr.",
+      "zh": "流程图",
+      "sentence": "The engineer drew a flow chart to explain the process.",
+      "sentence_zh": "工程师画了流程图来解释这个过程。",
+      "no_roots": "日常图表术语，没有好用的词根",
+      "hook": "chart 图表：flow 是流动"
+    },
+    {
+      "en": "improve observation skills",
+      "phonetic": "/ɪmˈpruːv ˌɒbzəˈveɪʃn skɪlz/",
+      "pos": "phr.",
+      "zh": "提高观察技能",
+      "sentence": "Teachers help students improve observation skills in science class.",
+      "sentence_zh": "老师在科学课上帮助学生提高观察技能。",
+      "no_roots": "实用短语，没有单一词根",
+      "hook": "observe 观察：improve 提高 + skills 技能"
+    },
+    {
+      "en": "enhance observation ability",
+      "phonetic": "/ɪnˈhɑːns ˌɒbzəˈveɪʃn əˈbɪləti/",
+      "pos": "phr.",
+      "zh": "增强观察能力",
+      "sentence": "Regular practice can enhance observation ability over time.",
+      "sentence_zh": "定期练习可以随着时间增强观察能力。",
+      "no_roots": "实用短语，没有单一词根",
+      "hook": "observe 观察：enhance 增强 + ability 能力"
+    },
+    {
+      "en": "develop observation skills",
+      "phonetic": "/dɪˈveləp ˌɒbzəˈveɪʃn skɪlz/",
+      "pos": "phr.",
+      "zh": "培养观察技能",
+      "sentence": "Children can develop observation skills by watching nature carefully.",
+      "sentence_zh": "孩子们通过仔细观察自然可以培养观察技能。",
+      "no_roots": "实用短语，没有单一词根",
+      "hook": "observe 观察：develop 培养 + skills 技能"
+    },
+    {
+      "en": "train your power of observation",
+      "phonetic": "/treɪn jɔː ˈpaʊər əv ˌɒbzəˈveɪʃn/",
+      "pos": "phr.",
+      "zh": "训练你的观察力",
+      "sentence": "You can train your power of observation with simple daily exercises.",
+      "sentence_zh": "你可以用简单的日常练习来训练你的观察力。",
+      "no_roots": "实用短语，没有单一词根",
+      "hook": "observe 观察：train 训练 + power 力量"
+    },
+    {
+      "en": "comparison",
+      "phonetic": "/kəmˈpærɪsn/",
+      "pos": "n.",
+      "zh": "比较；对照",
+      "sentence": "A careful comparison of the two options helped us decide.",
+      "sentence_zh": "对两个选项的仔细比较帮助我们做了决定。",
+      "roots": "com-（一起）+ par（相等）+ -ison → 放在一起看相等 → 比较",
+      "hook": "pair 一对：同一个 par「相等」",
+      "family": ["compare 比较", "comparable 可比较的", "parity 平等"]
+    },
+    {
+      "en": "similarity",
+      "phonetic": "/ˌsɪməˈlærəti/",
+      "pos": "n.",
+      "zh": "相似；类似",
+      "sentence": "There is a strong similarity between the two products.",
+      "sentence_zh": "这两个产品之间有很强的相似性。",
+      "roots": "simil（= same，相同）+ -arity → 相同的性质 → 相似",
+      "hook": "similar 相似的：同一个 simil「相同」",
+      "family": ["similar 相似的", "simulate 模拟", "simultaneous 同时的"]
+    },
+    {
+      "en": "surpass",
+      "phonetic": "/səˈpɑːs/",
+      "pos": "v.",
+      "zh": "超越；胜过",
+      "sentence": "Her performance will surpass all previous records this year.",
+      "sentence_zh": "她的表现今年将超越以往所有纪录。",
+      "roots": "sur-（= super，超过）+ pass（通过）→ 超过去 → 超越",
+      "hook": "pass 通过：sur- 表示「超过」",
+      "family": ["surpass 超越", "superior 优越的", "surplus 剩余"]
+    },
+    {
+      "en": "significant",
+      "phonetic": "/sɪɡˈnɪfɪkənt/",
+      "pos": "adj.",
+      "zh": "重要的；显著的",
+      "sentence": "The research shows a significant improvement in results.",
+      "sentence_zh": "研究显示结果有显著改善。",
+      "roots": "sign（标志）+ -ific（= fac，做）+ -ant → 做出标志的 → 重要的",
+      "hook": "sign 标志：significant 是「有标志性的」",
+      "family": ["sign 标志", "signal 信号", "significance 重要性"]
+    },
+    {
+      "en": "definitely",
+      "phonetic": "/ˈdefɪnətli/",
+      "pos": "adv.",
+      "zh": "肯定地；明确地",
+      "sentence": "I will definitely come to the meeting tomorrow morning.",
+      "sentence_zh": "我明天早上肯定会来开会。",
+      "roots": "de-（完全）+ fin（边界）+ -ite + -ly → 边界清楚 → 肯定地",
+      "hook": "define 定义：同一个 fin「边界」",
+      "family": ["define 定义", "definite 明确的", "final 最终的"]
+    },
+    {
+      "en": "undergo",
+      "phonetic": "/ˌʌndəˈɡəʊ/",
+      "pos": "v.",
+      "zh": "经历；经受",
+      "sentence": "Patients must undergo several tests before the surgery.",
+      "sentence_zh": "病人在手术前必须经历几项检查。",
+      "roots": "under-（在下）+ go（走）→ 从下面走过 → 经历",
+      "hook": "go 走：undergo 是「走过去经历」",
+      "family": ["go 走", "undergo 经历"]
+    },
+    {
+      "en": "dental",
+      "phonetic": "/ˈdentl/",
+      "pos": "adj.",
+      "zh": "牙齿的；牙科的",
+      "sentence": "She has a dental appointment next Tuesday afternoon.",
+      "sentence_zh": "她下周二下午有牙科预约。",
+      "roots": "dent（牙齿）+ -al → 牙齿的",
+      "hook": "dentist 牙医：同一个 dent「牙齿」",
+      "family": ["dentist 牙医", "denture 假牙", "indent 缩进"]
+    },
+    {
+      "en": "surgery",
+      "phonetic": "/ˈsɜːdʒəri/",
+      "pos": "n.",
+      "zh": "外科手术；手术",
+      "sentence": "The doctor recommended surgery to fix the problem.",
+      "sentence_zh": "医生建议做手术来解决这个问题。",
+      "roots": "surg（= 动手操作）+ -ery → 动手治疗 → 手术",
+      "hook": "surgeon 外科医生：同一个 surg",
+      "family": ["surgeon 外科医生", "surgical 外科的"]
+    },
+    {
+      "en": "deterioration",
+      "phonetic": "/dɪˌtɪəriəˈreɪʃn/",
+      "pos": "n.",
+      "zh": "恶化；退化",
+      "sentence": "The doctor noted a slow deterioration in the patient's condition.",
+      "sentence_zh": "医生注意到病人状况缓慢恶化。",
+      "roots": "de-（向下）+ terior（= 更差）+ -ation → 变得更差 → 恶化",
+      "hook": "worse 更差：deterioration 是「变差的过程」",
+      "family": ["deteriorate 恶化", "inferior 较差的"]
+    }
+  ]
+}
